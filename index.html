@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethos Club — Comunidad de Élite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===========================
+     VARIABLES & RESET
+  =========================== */
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A0;
+    --gold-dim: rgba(201,168,76,0.15);
+    --black: #050505;
+    --dark: #0C0C0C;
+    --dark-2: #141414;
+    --dark-3: #1C1C1C;
+    --white: #F5F0E8;
+    --white-dim: rgba(245,240,232,0.55);
+    --white-faint: rgba(245,240,232,0.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  ::selection { background: var(--gold); color: var(--black); }
+
+  /* ===========================
+     CUSTOM CURSOR
+  =========================== */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s ease, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  }
+
+  /* ===========================
+     NAVBAR
+  =========================== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    transition: background 0.5s ease, padding 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(5,5,5,0.92);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 12px 28px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ===========================
+     HERO
+  =========================== */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 0 10vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.04) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(201,168,76,0.03) 0%, transparent 60%);
+  }
+
+  /* Animated noise grain */
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* Diagonal golden line */
+  .hero-line {
+    position: absolute;
+    top: 0; right: 18%;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.25) 30%, rgba(201,168,76,0.1) 70%, transparent);
+  }
+
+  .hero-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    max-width: 720px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1.1s ease 0.55s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 32px;
+    font-size: 0.82rem;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--white-dim);
+    max-width: 400px;
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease 0.85s forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    margin-top: 52px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease 1.1s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 16px 44px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-101%);
+    transition: transform 0.35s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-ghost {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    text-decoration: none;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.2);
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+  .hero-stats {
+    position: absolute;
+    right: 8%;
+    bottom: 12%;
+    display: flex; flex-direction: column; gap: 36px;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 1.4s forwards;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    margin-top: 4px;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px; left: 10vw;
+    display: flex; align-items: center; gap: 14px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.6s forwards;
+  }
+  .scroll-line {
+    width: 50px; height: 1px;
+    background: var(--gold);
+    animation: expandLine 1s ease 2s forwards;
+    transform-origin: left;
+  }
+  .scroll-text {
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+  }
+
+  /* ===========================
+     SECTION COMMONS
+  =========================== */
+  section { padding: 120px 10vw; }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--white);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .divider {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 0 auto 80px;
+    display: block;
+  }
+
+  /* ===========================
+     ETHOS DEFINITION
+  =========================== */
+  #sobre {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+  #sobre::before {
+    content: 'ETHOS';
+    position: absolute;
+    font-family: var(--serif);
+    font-size: clamp(10rem, 20vw, 18rem);
+    font-weight: 600;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.05);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .ethos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 80px;
+  }
+
+  .ethos-text p {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--white-dim);
+    margin-bottom: 20px;
+  }
+
+  .ethos-text blockquote {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--gold);
+    border-left: 2px solid var(--gold);
+    padding-left: 24px;
+    margin: 40px 0;
+    line-height: 1.5;
+  }
+
+  .pillars {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  }
+
+  .pillar {
+    background: var(--dark-2);
+    padding: 36px 30px;
+    border: 1px solid rgba(201,168,76,0.06);
+    transition: border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .pillar:hover {
+    border-color: rgba(201,168,76,0.25);
+    background: rgba(201,168,76,0.03);
+  }
+
+  .pillar-icon {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .pillar-name {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .pillar-desc {
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: var(--white-dim);
+    letter-spacing: 0.03em;
+  }
+
+  /* ===========================
+     MISSION / VISION
+  =========================== */
+  #mision {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    padding: 0;
+  }
+  .mv-block {
+    padding: 100px 8vw;
+    background: var(--dark-2);
+    position: relative;
+    overflow: hidden;
+  }
+  .mv-block:first-child { background: var(--dark-3); }
+  .mv-block::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.6s ease;
+  }
+  .mv-block:hover::after { height: 100%; }
+  .mv-num {
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+    margin-bottom: 32px;
+  }
+  .mv-title {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .mv-text {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--white-dim);
+  }
+
+  /* ===========================
+     SESIONES
+  =========================== */
+  #sesiones { background: var(--dark); }
+
+  .sesiones-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 70px;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+  }
+
+  .step {
+    background: var(--dark-2);
+    padding: 40px 24px;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .step:hover { background: var(--dark-3); }
+
+  .step-num {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.2);
+    line-height: 1;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .step-title {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .step-time {
+    font-size: 0.6rem;
+    color: var(--white-dim);
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .step-desc {
+    font-size: 0.7rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.45);
+  }
+
+  /* ===========================
+     RANGOS
+  =========================== */
+  #rangos {
+    background: var(--black);
+    position: relative;
+  }
+
+  .rangos-intro {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; margin-bottom: 80px; align-items: end;
+  }
+
+  .rangos-grid {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+
+  .rango-card {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    gap: 0;
+    background: var(--dark-2);
+    border: 1px solid rgba(201,168,76,0.05);
+    transition: border-color 0.3s, background 0.3s;
+    overflow: hidden;
+  }
+  .rango-card:hover {
+    border-color: rgba(201,168,76,0.2);
+    background: var(--dark-3);
+  }
+
+  .rango-level {
+    padding: 32px;
+    border-right: 1px solid rgba(201,168,76,0.08);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .rango-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    color: var(--gold);
+    font-weight: 300;
+    opacity: 0.4;
+  }
+  .rango-name {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-top: 6px;
+  }
+
+  .rango-info {
+    padding: 32px;
+    border-right: 1px solid rgba(201,168,76,0.08);
+  }
+  .rango-desc {
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--white-dim);
+    margin-bottom: 12px;
+  }
+  .rango-tag {
+    display: inline-block;
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 4px 10px;
+  }
+
+  .rango-reqs {
+    padding: 32px;
+    display: flex; flex-direction: column; gap: 8px; justify-content: center;
+  }
+  .req {
+    font-size: 0.68rem;
+    color: rgba(245,240,232,0.4);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .req::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    opacity: 0.5;
+  }
+
+  /* ===========================
+     CONFERENCIAS
+  =========================== */
+  #conferencias { background: var(--dark); }
+
+  .conf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .conf-card {
+    background: var(--dark-2);
+    padding: 48px 36px;
+    border: 1px solid rgba(201,168,76,0.05);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s;
+  }
+  .conf-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .conf-card:hover { border-color: rgba(201,168,76,0.15); }
+  .conf-card:hover::before { transform: scaleX(1); }
+
+  .conf-icon {
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+    display: block;
+  }
+  .conf-category {
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .conf-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .conf-desc {
+    font-size: 0.72rem;
+    line-height: 1.75;
+    color: var(--white-dim);
+  }
+
+  /* ===========================
+     INSIGNIAS
+  =========================== */
+  #insignias { background: var(--black); }
+
+  .insignias-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+  }
+
+  .insignia {
+    background: var(--dark-2);
+    border: 1px solid rgba(201,168,76,0.06);
+    padding: 36px 28px;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .insignia:hover {
+    border-color: rgba(201,168,76,0.25);
+    transform: translateY(-4px);
+  }
+
+  .insignia-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .insignia-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .insignia-desc {
+    font-size: 0.68rem;
+    line-height: 1.65;
+    color: var(--white-dim);
+  }
+
+  /* ===========================
+     TESTIMONIOS
+  =========================== */
+  #testimonios {
+    background: var(--dark);
+    overflow: hidden;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 70px;
+  }
+
+  .testi-card {
+    background: var(--dark-2);
+    padding: 52px 40px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+  }
+
+  .testi-quote {
+    font-family: var(--serif);
+    font-size: 3rem;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .testi-text {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+  .testi-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .testi-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dim), rgba(201,168,76,0.08));
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+  .testi-name {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .testi-role {
+    font-size: 0.62rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-top: 3px;
+  }
+
+  /* ===========================
+     APLICACIÓN
+  =========================== */
+  #aplicar {
+    background: var(--black);
+    position: relative;
+  }
+
+  .apply-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 100px;
+    align-items: start;
+  }
+
+  .apply-side p {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--white-dim);
+    margin-bottom: 40px;
+  }
+
+  .apply-side ul {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .apply-side ul li {
+    font-size: 0.72rem;
+    color: var(--white-dim);
+    display: flex; align-items: flex-start; gap: 12px;
+    line-height: 1.6;
+  }
+  .apply-side ul li::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .apply-form {
+    display: flex; flex-direction: column; gap: 24px;
+  }
+
+  .form-group {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .form-group label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(245,240,232,0.15);
+    padding: 14px 0;
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+    resize: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(245,240,232,0.25); }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select { cursor: pointer; }
+  .form-group select option { background: var(--dark-2); color: var(--white); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .form-submit {
+    margin-top: 20px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    border: none;
+    padding: 18px 52px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ===========================
+     CTA FINAL
+  =========================== */
+  #cta-final {
+    background: var(--dark-2);
+    text-align: center;
+    padding: 140px 10vw;
+    position: relative;
+    overflow: hidden;
+  }
+  #cta-final::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-label { margin-bottom: 28px; }
+  .cta-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 36px;
+  }
+  .cta-title em { font-style: italic; color: var(--gold); }
+  .cta-sub {
+    font-size: 0.82rem;
+    color: var(--white-dim);
+    margin-bottom: 56px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  /* ===========================
+     FOOTER
+  =========================== */
+  footer {
+    background: var(--black);
+    padding: 70px 10vw 40px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(245,240,232,0.05);
+  }
+
+  .footer-brand .nav-logo { font-size: 1.8rem; margin-bottom: 16px; display: inline-block; }
+  .footer-brand p {
+    font-size: 0.72rem;
+    line-height: 1.8;
+    color: var(--white-dim);
+    max-width: 240px;
+    margin-top: 12px;
+  }
+
+  .footer-links h4 {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 22px;
+  }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links ul a {
+    font-size: 0.75rem;
+    color: var(--white-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+    letter-spacing: 0.05em;
+  }
+  .footer-links ul a:hover { color: var(--gold); }
+
+  .footer-social h4 {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 22px;
+  }
+  .social-links { display: flex; flex-direction: column; gap: 12px; }
+  .social-link {
+    font-size: 0.72rem;
+    color: var(--white-dim);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    transition: color 0.3s;
+  }
+  .social-link:hover { color: var(--gold); }
+  .social-link span { font-size: 1rem; }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 32px;
+  }
+  .footer-copy {
+    font-size: 0.62rem;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.08em;
+  }
+  .footer-motto {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: rgba(201,168,76,0.4);
+  }
+
+  /* ===========================
+     ANIMATIONS
+  =========================== */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes expandLine {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+  .reveal-delay-4 { transition-delay: 0.6s; }
+
+  /* Mobile nav toggle */
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    width: 22px; height: 1px; background: var(--white);
+    transition: all 0.3s;
+    display: block;
+  }
+
+  /* ===========================
+     RESPONSIVE
+  =========================== */
+  @media (max-width: 1100px) {
+    .steps-grid { grid-template-columns: repeat(4, 1fr); }
+    .rango-card { grid-template-columns: 1fr; }
+    .rango-info { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.08); }
+    .rango-reqs { border-top: none; }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 22px 30px; }
+    nav.scrolled { padding: 16px 30px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 80px 6vw; }
+    .ethos-grid, .rangos-intro, .apply-container, .footer-top { grid-template-columns: 1fr; gap: 50px; }
+    #mision { grid-template-columns: 1fr; }
+    .conf-grid, .insignias-grid, .testi-grid, .sesiones-header { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .pillars { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-title { font-size: 2.6rem; }
+    #hero { padding: 0 6vw; }
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ===========================
+     NAVBAR
+=========================== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">ETHOS <span>CLUB</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre Ethos</a></li>
+    <li><a href="#sesiones">Sesiones</a></li>
+    <li><a href="#rangos">Rangos</a></li>
+    <li><a href="#conferencias">Conferencias</a></li>
+    <li><a href="#aplicar">Aplicar</a></li>
+  </ul>
+  <a href="#aplicar" class="nav-cta">Aplicar Ahora</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===========================
+     HERO
+=========================== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-line"></div>
+
+  <span class="hero-label">Comunidad de Élite · Est. 2024</span>
+
+  <h1 class="hero-title">
+    No nacimos para<br>
+    vivir en <em>automático.</em>
+  </h1>
+
+  <p class="hero-sub">
+    Ethos Club es una comunidad de individuos que decidieron construir una vida extraordinaria. Disciplina, visión y legado.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#aplicar" class="btn-primary"><span>Aplicar a Ethos</span></a>
+    <a href="#sobre" class="btn-ghost">Conocer más →</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">52</div>
+      <div class="stat-label">Sesiones al año</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Rangos de élite</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Potencial</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Descubrir</span>
+  </div>
+</section>
+
+<!-- ===========================
+     SOBRE ETHOS
+=========================== -->
+<section id="sobre">
+  <span class="section-label reveal">Filosofía</span>
+  <div class="ethos-grid">
+    <div class="ethos-text reveal">
+      <h2 class="section-title" style="margin-bottom:36px">
+        El <em>carácter</em> que<br>define quién eres.
+      </h2>
+      <p>
+        <em>Ethos</em> proviene del griego antiguo: el carácter, los valores y los principios fundamentales que definen a un individuo y a una comunidad. En Ethos Club, el término representa no solo principios, sino una mentalidad de superación que compartimos sus miembros.
+      </p>
+      <p>
+        Ethos Club es una comunidad exclusiva de líderes y visionarios comprometidos con su crecimiento personal, profesional y espiritual. Un espacio donde personas con propósito se unen para romper límites e inspirar con el ejemplo.
+      </p>
+      <blockquote>
+        "El ethos de Ethos Club es el alma de una comunidad imparable, un grupo selecto que comparte la misma pasión por superarse, crecer y trascender."
+      </blockquote>
+      <p>
+        Vivir con visión, actuar con determinación y dejar huella. Eso es lo que nos une.
+      </p>
+    </div>
+
+    <div class="pillars reveal reveal-delay-2">
+      <div class="pillar">
+        <span class="pillar-icon">⚔</span>
+        <div class="pillar-name">Disciplina</div>
+        <div class="pillar-desc">El puente entre tus metas y tus resultados. Sin ella, todo lo demás es intención.</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">◈</span>
+        <div class="pillar-name">Liderazgo</div>
+        <div class="pillar-desc">No se trata de tener seguidores. Se trata de transformar entornos y mover a otros a la acción.</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">◎</span>
+        <div class="pillar-name">Visión</div>
+        <div class="pillar-desc">La capacidad de ver más allá del presente y construir con propósito hacia el futuro que mereces.</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">✦</span>
+        <div class="pillar-name">Legado</div>
+        <div class="pillar-desc">Lo que construyes hoy define quién serás mañana. Tu impacto trasciende más allá de ti.</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">↑</span>
+        <div class="pillar-name">Crecimiento</div>
+        <div class="pillar-desc">Superación constante como filosofía de vida. Siempre aprendiendo, siempre evolucionando.</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">◐</span>
+        <div class="pillar-name">Networking</div>
+        <div class="pillar-desc">Tu red es tu net worth. Las conexiones correctas abren puertas que el talento solo no puede.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     MISIÓN & VISIÓN
+=========================== -->
+<div id="mision">
+  <div class="mv-block reveal">
+    <div class="mv-num">01</div>
+    <div class="mv-title">Nuestra Misión</div>
+    <p class="mv-text">
+      Crear una comunidad de individuos comprometidos con la superación constante, el desarrollo integral y el éxito auténtico. A través de un entorno de aprendizaje, disciplina y apoyo mutuo, Ethos Club empodera a sus miembros para que trasciendan los límites impuestos, tomando las riendas de su propio destino.<br><br>
+      En Ethos Club, no solo construimos negocios: formamos líderes, creamos relaciones poderosas y forjamos un legado basado en la acción, la perseverancia y el compromiso con un futuro sin límites.
+    </p>
+  </div>
+  <div class="mv-block reveal reveal-delay-2">
+    <div class="mv-num">02</div>
+    <div class="mv-title">Nuestra Visión</div>
+    <p class="mv-text">
+      Ser la comunidad de élite más influyente del mundo, donde cada miembro se convierte en un referente de éxito, sabiduría y liderazgo. Queremos un futuro en el que nuestros principios sean la chispa que impulse a generaciones enteras a romper barreras.<br><br>
+      En Ethos Club buscamos la transformación colectiva, donde cada historia de éxito se convierta en un ejemplo de lo que es posible cuando una comunidad se une por un propósito común: la búsqueda incansable de la grandeza.
+    </p>
+  </div>
+</div>
+
+<!-- ===========================
+     SESIONES
+=========================== -->
+<section id="sesiones">
+  <div class="sesiones-header">
+    <div>
+      <span class="section-label reveal">Estructura Semanal</span>
+      <h2 class="section-title reveal">
+        Sesiones de<br><em>alto rendimiento.</em>
+      </h2>
+    </div>
+    <div class="reveal reveal-delay-2" style="text-align:right; max-width:320px">
+      <p style="font-size:0.78rem; line-height:1.8; color:var(--white-dim)">
+        Cada sesión virtual sigue una estructura rigurosa de 70–90 minutos diseñada para maximizar el aprendizaje, la conexión y el crecimiento colectivo.
+      </p>
+    </div>
+  </div>
+
+  <div class="steps-grid reveal">
+    <div class="step">
+      <span class="step-num">1</span>
+      <div class="step-title">Apertura & Frase</div>
+      <span class="step-time">5 min</span>
+      <div class="step-desc">El anfitrión comparte una frase poderosa y 2 miembros dan su interpretación en 1-2 minutos.</div>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <div class="step-title">Avances & Logros</div>
+      <span class="step-time">5–10 min</span>
+      <div class="step-desc">Cada miembro comparte en 1 minuto su mayor avance de la semana y los resultados del reto anterior.</div>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <div class="step-title">Exposición del Tema</div>
+      <span class="step-time">20–25 min</span>
+      <div class="step-desc">El miembro designado expone el tema semanal e incluye el Reto Semanal al final. Se permite participación.</div>
+    </div>
+    <div class="step">
+      <span class="step-num">4</span>
+      <div class="step-title">Análisis de Negocio</div>
+      <span class="step-time">20–25 min</span>
+      <div class="step-desc">Se expone un negocio siguiendo la plantilla estructurada. Al final se abre ronda de preguntas y opiniones.</div>
+    </div>
+    <div class="step">
+      <span class="step-num">5</span>
+      <div class="step-title">Role Play</div>
+      <span class="step-time">10–15 min</span>
+      <div class="step-desc">Dos miembros desarrollan una situación clave (negociación, prospección) y se analizan los resultados.</div>
+    </div>
+    <div class="step">
+      <span class="step-num">6</span>
+      <div class="step-title">Avisos Importantes</div>
+      <span class="step-time">5 min</span>
+      <div class="step-desc">Se designan expositor, analista y roleplay siguientes. Se incluyen avisos externos y del club.</div>
+    </div>
+    <div class="step">
+      <span class="step-num">7</span>
+      <div class="step-title">Cierre & Reflexión</div>
+      <span class="step-time">5 min</span>
+      <div class="step-desc">Resumen individual de lo más valioso de la sesión y calificación personal de la misma.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     RANGOS
+=========================== -->
+<section id="rangos">
+  <div class="rangos-intro">
+    <div>
+      <span class="section-label reveal">Sistema de Méritos</span>
+      <h2 class="section-title reveal">
+        Tu nivel refleja<br>tu <em>compromiso.</em>
+      </h2>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <p style="font-size:0.82rem; line-height:1.9; color:var(--white-dim)">
+        Los rangos se basan en una sesión semanal (52 al año) y se evalúan anualmente. Cada nivel representa participación activa, contribución al club y progreso personal medible y verificable.
+      </p>
+    </div>
+  </div>
+
+  <div class="rangos-grid">
+    <div class="rango-card reveal">
+      <div class="rango-level">
+        <div class="rango-num">I</div>
+        <div class="rango-name">Explorador</div>
+      </div>
+      <div class="rango-info">
+        <div class="rango-desc">Miembro recién incorporado, en proceso de integración y aprendizaje.</div>
+        <span class="rango-tag">Año 1 · Inicio</span>
+      </div>
+      <div class="rango-reqs">
+        <div class="req">3 sesiones mínimas</div>
+        <div class="req">1 exposición o análisis</div>
+        <div class="req">1 nuevo contacto clave</div>
+        <div class="req">12 libros al año</div>
+      </div>
+    </div>
+
+    <div class="rango-card reveal reveal-delay-1">
+      <div class="rango-level">
+        <div class="rango-num">II</div>
+        <div class="rango-name">Ejecutor</div>
+      </div>
+      <div class="rango-info">
+        <div class="rango-desc">Miembro comprometido que aplica lo aprendido y demuestra avances reales.</div>
+        <span class="rango-tag">6 Meses activo</span>
+      </div>
+      <div class="rango-reqs">
+        <div class="req">26 sesiones mínimas</div>
+        <div class="req">2 exposiciones o análisis</div>
+        <div class="req">2 nuevos contactos clave</div>
+        <div class="req">8 libros al año</div>
+      </div>
+    </div>
+
+    <div class="rango-card reveal reveal-delay-2">
+      <div class="rango-level">
+        <div class="rango-num">III</div>
+        <div class="rango-name">Visionario</div>
+      </div>
+      <div class="rango-info">
+        <div class="rango-desc">Miembro con metas claras y proyectos en marcha. Ha logrado avances significativos.</div>
+        <span class="rango-tag">Año completo</span>
+      </div>
+      <div class="rango-reqs">
+        <div class="req">52 sesiones mínimas</div>
+        <div class="req">1 presentación destacada</div>
+        <div class="req">5 nuevos contactos clave</div>
+        <div class="req">20 libros al año</div>
+      </div>
+    </div>
+
+    <div class="rango-card reveal reveal-delay-3">
+      <div class="rango-level">
+        <div class="rango-num">IV</div>
+        <div class="rango-name">Líder Ethos</div>
+      </div>
+      <div class="rango-info">
+        <div class="rango-desc">Miembro influyente, mentor de otros y con impacto visible en su negocio o proyectos.</div>
+        <span class="rango-tag">2 Años · Referente</span>
+      </div>
+      <div class="rango-reqs">
+        <div class="req">104 sesiones mínimas</div>
+        <div class="req">2 exposiciones o presentaciones</div>
+        <div class="req">10 nuevos contactos clave</div>
+        <div class="req">40 libros al año</div>
+      </div>
+    </div>
+
+    <div class="rango-card reveal">
+      <div class="rango-level" style="background:linear-gradient(135deg, rgba(201,168,76,0.08), transparent)">
+        <div class="rango-num" style="opacity:0.9">V</div>
+        <div class="rango-name" style="color:var(--gold)">Supremo</div>
+      </div>
+      <div class="rango-info">
+        <div class="rango-desc">Miembro exclusivo con éxito extraordinario. Tiene voz y voto en decisiones clave del club.</div>
+        <span class="rango-tag" style="border-color:var(--gold); color:var(--gold)">4 Años · Élite</span>
+      </div>
+      <div class="rango-reqs">
+        <div class="req">208 sesiones mínimas</div>
+        <div class="req">Liderazgo en 5+ eventos</div>
+        <div class="req">Mentoría a 3 miembros</div>
+        <div class="req">60 libros al año</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     CONFERENCIAS
+=========================== -->
+<section id="conferencias">
+  <span class="section-label reveal">Masterclasses Exclusivas</span>
+  <h2 class="section-title reveal">Conferencias con<br><em>líderes de industria.</em></h2>
+
+  <div class="conf-grid">
+    <div class="conf-card reveal">
+      <span class="conf-icon">◈</span>
+      <div class="conf-category">Negocios & Emprendimiento</div>
+      <div class="conf-name">Empresarios que han escalado sus ventures</div>
+      <div class="conf-desc">Entrevistas profundas con fundadores que han construido empresas de impacto. Estrategia, fracasos y victorias sin filtro.</div>
+    </div>
+    <div class="conf-card reveal reveal-delay-1">
+      <span class="conf-icon">◎</span>
+      <div class="conf-category">Liderazgo & Mentalidad</div>
+      <div class="conf-name">Líderes que transforman organizaciones</div>
+      <div class="conf-desc">Conversaciones con ejecutivos y mentores sobre el arte de liderar equipos, tomar decisiones difíciles y construir culturas de alto rendimiento.</div>
+    </div>
+    <div class="conf-card reveal reveal-delay-2">
+      <span class="conf-icon">✦</span>
+      <div class="conf-category">Inversión & Finanzas</div>
+      <div class="conf-name">Inversionistas con visión de largo plazo</div>
+      <div class="conf-desc">Análisis real de oportunidades, portafolios y estrategias de inversión desde la perspectiva de quienes ya lo lograron.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:30px; font-size:0.72rem; color:var(--white-dim); letter-spacing:0.05em; text-align:center" class="reveal">
+    Formato: Entrevista estructurada · Preguntas guiadas · Ronda de preguntas rápidas · Reflexión final
+  </div>
+</section>
+
+<!-- ===========================
+     INSIGNIAS
+=========================== -->
+<section id="insignias">
+  <span class="section-label reveal">Sistema de Logros</span>
+  <h2 class="section-title reveal">Insignias que<br>certifican tu <em>evolución.</em></h2>
+
+  <div class="insignias-grid">
+    <div class="insignia reveal">
+      <span class="insignia-icon">📚</span>
+      <div class="insignia-name">Sabiduría Ethos</div>
+      <div class="insignia-desc">5, 15 o 40 libros leídos y compartidos con la comunidad. El conocimiento como arma de transformación.</div>
+    </div>
+    <div class="insignia reveal reveal-delay-1">
+      <span class="insignia-icon">🎤</span>
+      <div class="insignia-name">Orador Distinguido</div>
+      <div class="insignia-desc">Por liderar 1, 3 o 5 exposiciones o conferencias con audiencia significativa y feedback positivo.</div>
+    </div>
+    <div class="insignia reveal reveal-delay-2">
+      <span class="insignia-icon">🏆</span>
+      <div class="insignia-name">Cierre Maestro</div>
+      <div class="insignia-desc">Por participar en 1, 3 o 5 roleplays de negociación exitosa con impacto tangible demostrable.</div>
+    </div>
+    <div class="insignia reveal">
+      <span class="insignia-icon">🤝</span>
+      <div class="insignia-name">Conector Élite</div>
+      <div class="insignia-desc">Establecer 2, 5 o 10 nuevas conexiones clave que generen valor real dentro y fuera del club.</div>
+    </div>
+    <div class="insignia reveal reveal-delay-1">
+      <span class="insignia-icon">💰</span>
+      <div class="insignia-name">Inversionista Visionario</div>
+      <div class="insignia-desc">Por realizar 1, 3 o 5 inversiones significativas con resultados visibles y compartidos con la comunidad.</div>
+    </div>
+    <div class="insignia reveal reveal-delay-2">
+      <span class="insignia-icon">⚙️</span>
+      <div class="insignia-name">Disciplina de Hierro</div>
+      <div class="insignia-desc">Cumplir 3, 6 o 12 meses consecutivos de hábitos clave: lectura, ejercicio y rutinas de alto rendimiento.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     TESTIMONIOS
+=========================== -->
+<section id="testimonios">
+  <span class="section-label reveal">Voces del Club</span>
+  <h2 class="section-title reveal">Lo que dicen<br>nuestros <em>miembros.</em></h2>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Ethos Club cambió la forma en que pienso sobre el éxito. No es un curso, es una experiencia de transformación real. Mis ingresos se triplicaron, pero más importante: mi mentalidad evolucionó por completo.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Alejandro M.</div>
+          <div class="testi-role">Rango Visionario · Fundador</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Las sesiones semanales me dieron estructura y claridad. El análisis de negocios y los roleplays me prepararon para negociaciones reales que nunca hubiera podido manejar antes de entrar al club.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">V</div>
+        <div>
+          <div class="testi-name">Valeria R.</div>
+          <div class="testi-role">Rango Ejecutor · Emprendedora</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">La calidad de las personas dentro de Ethos Club es incomparable. Cada miembro aporta algo único. Las conexiones que hice aquí me abrieron puertas que años de networking convencional no lograron.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div>
+          <div class="testi-name">Rodrigo C.</div>
+          <div class="testi-role">Rango Líder Ethos · Inversionista</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     APLICAR
+=========================== -->
+<section id="aplicar">
+  <span class="section-label reveal">Proceso de Selección</span>
+  <div class="apply-container">
+    <div class="apply-side reveal">
+      <h2 class="section-title" style="margin-bottom:36px">
+        Ethos Club<br>no es para <em>todos.</em>
+      </h2>
+      <p>
+        Buscamos individuos que estén dispuestos a salir de su zona de confort, comprometerse con su crecimiento y aportar valor a la comunidad. Cada solicitud es revisada personalmente.
+      </p>
+      <ul>
+        <li>Proceso de solicitud completamente en línea</li>
+        <li>Revisión de perfil en 3–5 días hábiles</li>
+        <li>Entrevista de alineación con valores del club</li>
+        <li>Acceso inmediato a sesiones al ser aceptado</li>
+        <li>Compromiso de participación activa desde el primer día</li>
+      </ul>
+    </div>
+
+    <div class="apply-form reveal reveal-delay-2">
+      <!-- Sección 1: Info Personal -->
+      <div style="border-bottom:1px solid rgba(201,168,76,0.1); padding-bottom:30px; margin-bottom:30px">
+        <span style="font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold)">01 · Información Personal</span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label>Edad</label>
+          <input type="number" placeholder="Tu edad">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ciudad y País</label>
+          <input type="text" placeholder="Ciudad, País">
+        </div>
+        <div class="form-group">
+          <label>Ocupación actual</label>
+          <select>
+            <option value="" disabled selected>Selecciona...</option>
+            <option>Emprendedor/a</option>
+            <option>Empleado/a</option>
+            <option>Estudiante</option>
+            <option>Directivo/a</option>
+            <option>Inversionista</option>
+            <option>Freelancer</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>¿Tienes un negocio o proyecto en marcha?</label>
+        <input type="text" placeholder="Cuéntanos brevemente de qué trata">
+      </div>
+
+      <!-- Sección 2: Mentalidad -->
+      <div style="border-bottom:1px solid rgba(201,168,76,0.1); padding-bottom:30px; margin-bottom:30px; margin-top:20px">
+        <span style="font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold)">02 · Mentalidad & Ambición</span>
+      </div>
+
+      <div class="form-group">
+        <label>¿Cuál ha sido el mayor reto que has superado en tu vida?</label>
+        <textarea rows="3" placeholder="Sé honesto/a y específico/a..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>¿Cuál es tu mayor meta en los próximos 5 años?</label>
+        <textarea rows="3" placeholder="Y qué estás haciendo hoy para alcanzarla..."></textarea>
+      </div>
+
+      <!-- Sección 3: Reflexión Final -->
+      <div style="border-bottom:1px solid rgba(201,168,76,0.1); padding-bottom:30px; margin-bottom:30px; margin-top:20px">
+        <span style="font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold)">03 · Reflexión Final</span>
+      </div>
+
+      <div class="form-group">
+        <label>¿Por qué quieres formar parte de Ethos Club?</label>
+        <textarea rows="4" placeholder="¿Qué esperas dar y recibir de esta comunidad?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>¿Cómo crees que podrías aportar valor al club?</label>
+        <textarea rows="3" placeholder="Tu perspectiva única, habilidades o experiencias..."></textarea>
+      </div>
+
+      <div style="margin-top:10px; font-size:0.65rem; color:var(--white-dim); line-height:1.7; border-left:2px solid rgba(201,168,76,0.3); padding-left:16px">
+        Al enviar esta solicitud, confirmo que estoy dispuesto/a a participar activamente y a cumplir con los valores de Ethos Club.
+      </div>
+
+      <button class="form-submit">Enviar Aplicación</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     CTA FINAL
+=========================== -->
+<section id="cta-final">
+  <span class="section-label cta-label reveal">El momento es ahora</span>
+  <h2 class="cta-title reveal">
+    Construye una vida<br><em>extraordinaria.</em>
+  </h2>
+  <p class="cta-sub reveal">
+    La distancia entre quien eres y quien puedes llegar a ser se llama disciplina. Ethos Club es el entorno donde esa distancia se acorta.
+  </p>
+  <a href="#aplicar" class="btn-primary reveal reveal-delay-2"><span>Aplicar a Ethos Club</span></a>
+</section>
+
+<!-- ===========================
+     FOOTER
+=========================== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">ETHOS <span>CLUB</span></a>
+      <p>Una comunidad de individuos extraordinarios comprometidos con el liderazgo, la disciplina y la construcción de legado.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="#sobre">Sobre Ethos</a></li>
+        <li><a href="#sesiones">Sesiones</a></li>
+        <li><a href="#rangos">Rangos</a></li>
+        <li><a href="#conferencias">Conferencias</a></li>
+        <li><a href="#insignias">Insignias</a></li>
+        <li><a href="#aplicar">Aplicar</a></li>
+      </ul>
+    </div>
+    <div class="footer-social">
+      <h4>Comunidad</h4>
+      <div class="social-links">
+        <a href="#" class="social-link"><span>◈</span> Instagram</a>
+        <a href="#" class="social-link"><span>◎</span> LinkedIn</a>
+        <a href="#" class="social-link"><span>✦</span> TikTok</a>
+        <a href="#" class="social-link"><span>↑</span> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Ethos Club · Todos los derechos reservados</div>
+    <div class="footer-motto">"Vivir con visión, actuar con disciplina."</div>
+  </div>
+</footer>
+
+<!-- ===========================
+     JAVASCRIPT
+=========================== -->
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // ── Configuración Firebase ──────────────────────────────
+  const firebaseConfig = {
+    apiKey: "AIzaSyDj76LO7NVCebjwlWlkKGW2JcxKZWV9TUk",
+    authDomain: "ethos-club-a4585.firebaseapp.com",
+    databaseURL: "https://ethos-club-a4585-default-rtdb.firebaseio.com",
+    projectId: "ethos-club-a4585",
+    storageBucket: "ethos-club-a4585.firebasestorage.app",
+    messagingSenderId: "3205512462",
+    appId: "1:3205512462:web:fbfc99713048f4b435eb5f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getFirestore(app);
+
+  // ── Cursor personalizado ────────────────────────────────
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.transform = `translate(${ringX - 16}px, ${ringY - 16}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .pillar, .step, .rango-card, .conf-card, .insignia, .testi-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '52px';
+      ring.style.height = '52px';
+      ring.style.borderColor = 'rgba(201,168,76,0.7)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '32px';
+      ring.style.height = '32px';
+      ring.style.borderColor = 'rgba(201,168,76,0.5)';
+    });
+  });
+
+  // ── Navbar scroll ───────────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Scroll reveal ───────────────────────────────────────
+  const reveals  = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Smooth scroll ───────────────────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // ── Formulario → Firestore ──────────────────────────────
+  document.querySelector('.form-submit').addEventListener('click', async function(e) {
+    e.preventDefault();
+    const btn = this;
+
+    const inputs  = document.querySelectorAll('input[type="text"]');
+    const numero  = document.querySelector('input[type="number"]');
+    const selecto = document.querySelector('select');
+    const areas   = document.querySelectorAll('textarea');
+
+    // Validación mínima
+    if (!inputs[0].value.trim()) {
+      alert('Por favor escribe tu nombre completo.');
+      return;
+    }
+    if (!areas[2].value.trim()) {
+      alert('Por favor responde por qué quieres unirte a Ethos Club.');
+      return;
+    }
+
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    try {
+      await addDoc(collection(db, 'solicitudes'), {
+        nombre:         inputs[0].value.trim(),
+        edad:           parseInt(numero.value) || null,
+        ciudad:         inputs[1].value.trim(),
+        ocupacion:      selecto.value,
+        negocio:        inputs[2].value.trim(),
+        reto_superado:  areas[0].value.trim(),
+        meta_5_anos:    areas[1].value.trim(),
+        por_que_ethos:  areas[2].value.trim(),
+        valor_aportado: areas[3].value.trim(),
+        status:         'pendiente',
+        fecha:          serverTimestamp()
+      });
+
+      // Éxito
+      btn.textContent = 'Solicitud Enviada ✦';
+      btn.style.background = 'rgba(201,168,76,0.15)';
+      btn.style.color = 'var(--gold)';
+      btn.style.opacity = '1';
+
+    } catch (error) {
+      console.error('Error al guardar solicitud:', error);
+      btn.textContent = 'Error — intenta de nuevo';
+      btn.style.background = '#2a1a1a';
+      btn.style.color = '#ff6b6b';
+      btn.style.opacity = '1';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
